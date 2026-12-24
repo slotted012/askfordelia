@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ask for Delia | We make it easy at Easy Honda</title>
+<meta name="claude:search" content="A one-page booking site for a car dealership salesperson, styled like frosted iPhone glass in pink and lilac. Visitors see a photo cover, swipe through short videos, read three easy steps and book a visit on a calendar. Also called a link-in-bio page or appointment landing page.">
+<meta name="description" content="Car buying made easy. Book your visit with Delia at Easy Honda, 10250 Katy Fwy, Houston, TX. Hablo español.">
+<meta name="theme-color" content="#f7eef0">
+<!-- Share preview image (lives at slotted012.github.io/askfordelia) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ask for Delia · Easy Honda">
+<meta property="og:description" content="Book a visit with Delia at Easy Honda in Houston. Se habla español.">
+<meta property="og:image" content="https://slotted012.github.io/askfordelia/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/dancing-script@5/600.css">
+<script>document.documentElement.classList.add("js")</script>
+<style>
+/* ==========================================================
+   ASK FOR DELIA · design tokens (glass)
+   To change the photo, video, Calendly link or phone,
+   scroll to CONFIG near the bottom of this file.
+   ========================================================== */
+:root{
+  --ink:#1d1418;          /* text */
+  --ink-2:rgba(29,20,24,.62);
+  --ink-3:rgba(29,20,24,.42);
+  --rose:#c2346b;         /* actions */
+  --rose-2:#a72a5b;
+  --bg:#f7eef0;
+  --glass:rgba(255,255,255,.42);
+  --glass-strong:rgba(255,255,255,.62);
+  --stroke:rgba(255,255,255,.75);
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",system-ui,sans-serif;
+  --script:"Dancing Script","Snell Roundhand",cursive;
+  --ease-out:cubic-bezier(0.23,1,0.32,1);
+  --r-xl:32px; --r-lg:24px; --r-md:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+body{font-family:var(--sans);color:var(--ink);background:var(--bg);line-height:1.5;letter-spacing:-.011em;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--rose);outline-offset:3px;border-radius:12px}
+
+/* Soft color field behind the glass. Slow drift, GPU only. */
+.field{position:fixed;inset:-20vmax;z-index:-1;pointer-events:none;overflow:hidden}
+.field i{position:absolute;border-radius:50%;filter:blur(40px);opacity:.85;will-change:transform}
+.field i:nth-child(1){width:70vmax;height:70vmax;left:30%;top:0;background:radial-gradient(circle,#f3c3da 0,transparent 62%);animation:drift1 26s ease-in-out infinite alternate}
+.field i:nth-child(2){width:65vmax;height:65vmax;left:-5%;top:35%;background:radial-gradient(circle,#d6c6f6 0,transparent 62%);animation:drift2 30s ease-in-out infinite alternate}
+.field i:nth-child(3){width:60vmax;height:60vmax;left:45%;top:60%;background:radial-gradient(circle,#ffd9c2 0,transparent 62%);animation:drift3 34s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate(-12vmax,10vmax)}}
+@keyframes drift2{to{transform:translate(10vmax,-8vmax)}}
+@keyframes drift3{to{transform:translate(-8vmax,-12vmax)}}
+
+/* Liquid glass surface */
+.glass{position:relative;background:var(--glass);
+  -webkit-backdrop-filter:blur(28px) saturate(1.8);backdrop-filter:blur(28px) saturate(1.8);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(255,255,255,.2),0 24px 48px -28px rgba(80,20,45,.35)}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:linear-gradient(140deg,rgba(255,255,255,.95),rgba(255,255,255,.15) 40%,rgba(255,255,255,.05) 60%,rgba(255,255,255,.6));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+
+/* ---------------- top bar ---------------- */
+.nav{position:fixed;top:max(10px,env(safe-area-inset-top));left:12px;right:12px;z-index:40;max-width:620px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;padding:7px 7px 7px 16px;border-radius:999px}
+.nav .h{font-size:14px;font-weight:600;letter-spacing:-.01em}
+.seg{position:relative;display:flex;padding:3px;border-radius:999px;background:rgba(29,20,24,.07)}
+.seg .knob{position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:999px;background:#fff;
+  box-shadow:0 2px 8px rgba(29,20,24,.14);transition:transform 320ms var(--ease-out)}
+.seg[data-active="es"] .knob{transform:translateX(100%)}
+.seg button{position:relative;z-index:1;border:0;background:none;cursor:pointer;color:var(--ink-2);
+  font:600 13px var(--sans);padding:6px 13px;transition:color 200ms ease}
+.seg button[aria-pressed="true"]{color:var(--ink)}
+
+.page{max-width:620px;margin:0 auto;padding:72px 12px 130px}
+
+/* ---------------- 1. COVER ---------------- */
+.cover{position:relative;border-radius:var(--r-xl);overflow:hidden;min-height:calc(100svh - 96px);min-height:620px;
+  display:flex;flex-direction:column;padding:22px 20px 14px;color:var(--ink);isolation:isolate;
+  box-shadow:0 30px 60px -30px rgba(80,20,45,.45)}
+@supports (min-height:100svh){.cover{min-height:max(620px,calc(100svh - 96px))}}
+.cover-media{position:absolute;inset:0;z-index:-2;
+  background:linear-gradient(160deg,#fbd5e2 0%,#efd9f4 45%,#ffe3d2 100%)}
+.cover-media img{width:100%;height:100%;object-fit:cover;object-position:62% 22%;display:block;transform:scale(1.08);transition:transform 2.4s var(--ease-out)}
+.loaded .cover-media img{transform:scale(1)}
+.cover-shade{position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity 600ms ease;
+  background:linear-gradient(180deg,rgba(20,10,15,.45) 0%,rgba(20,10,15,0) 34%)}
+.has-photo{color:#fff}
+.has-photo .cover-shade{opacity:1}
+.ph{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:8px;
+  font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:rgba(29,20,24,.38)}
+.ph svg{width:30px;height:30px}
+.has-photo .ph{display:none}
+
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.title{margin-top:8px;font-weight:700;font-size:clamp(54px,16.5vw,96px);line-height:.92;letter-spacing:-.055em}
+.title .w{display:inline-block;padding-right:.04em}
+.js .title .w{opacity:0;transform:translateY(.25em);filter:blur(8px)}
+.loaded .title .w{opacity:1;transform:none;filter:none;transition:opacity 800ms var(--ease-out),transform 900ms var(--ease-out),filter 800ms var(--ease-out)}
+
+.chips{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:13px;font-weight:600;padding:8px 13px;border-radius:999px;color:var(--ink);
+  background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(18px) saturate(1.8);backdrop-filter:blur(18px) saturate(1.8);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 6px 16px -10px rgba(80,20,45,.4)}
+
+.panel{margin-top:auto;border-radius:var(--r-lg);padding:20px 18px 18px;color:var(--ink)}
+.panel .eyebrow{color:var(--rose);opacity:1}
+.headline{font-weight:700;font-size:clamp(30px,8.4vw,42px);line-height:1.02;letter-spacing:-.04em;margin:6px 0 8px}
+.sub{color:var(--ink-2);font-size:15.5px;max-width:420px}
+
+/* primary button + modern bow icon */
+.cta{position:relative;margin-top:18px;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:56px;
+  border:0;border-radius:999px;cursor:pointer;color:#fff;font:600 17px var(--sans);letter-spacing:-.01em;
+  background:linear-gradient(180deg,#d0457b,var(--rose) 55%,var(--rose-2));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -2px 6px rgba(0,0,0,.12),0 14px 28px -12px rgba(194,52,107,.75);
+  transition:transform 160ms var(--ease-out),box-shadow 200ms ease}
+.cta:active{transform:scale(.97)}
+.cta .lbl{transition:opacity 180ms ease,filter 180ms ease}
+.cta.swap .lbl{opacity:0;filter:blur(4px)}
+.cta .bow{width:26px;height:18px;overflow:visible}
+.cta .bow path{fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cta .bow .loopL{transform-origin:12px 9px;transition:transform 420ms var(--ease-out),opacity 300ms ease}
+.cta .bow .loopR{transform-origin:14px 9px;transition:transform 420ms var(--ease-out),opacity 300ms ease}
+.cta .bow .tails{transition:transform 420ms var(--ease-out),opacity 300ms ease}
+.cta.untie .bow .loopL{transform:translateX(-6px) rotate(-35deg);opacity:0}
+.cta.untie .bow .loopR{transform:translateX(6px) rotate(35deg);opacity:0}
+.cta.untie .bow .tails{transform:translateY(5px);opacity:0}
+.hint{margin-top:10px;text-align:center;font-size:13px;color:var(--ink-3)}
+
+/* ---------------- 2. TICKER ---------------- */
+.ticker{margin-top:12px;border-radius:999px;overflow:hidden;white-space:nowrap;padding:12px 0;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.track{display:inline-flex;animation:slide 34s linear infinite}
+.track span{font-size:15px;font-weight:600;letter-spacing:-.01em;padding:0 14px;display:inline-flex;align-items:center;gap:28px;color:var(--ink)}
+.track span::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--rose)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* ---------------- shared section ---------------- */
+.sec{margin-top:12px;border-radius:var(--r-xl);padding:26px 20px 22px}
+.kick{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--rose)}
+.h2{font-weight:700;font-size:clamp(30px,8.4vw,40px);line-height:1.04;letter-spacing:-.045em;margin:6px 0 10px}
+.h2 .soft{color:var(--ink-3)}
+.lede{color:var(--ink-2);font-size:15.5px}
+
+/* ---------------- 3. VIDEO ---------------- */
+.reels{margin:18px -20px 0;padding:6px 20px 14px;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.reels::-webkit-scrollbar{display:none}
+.reel{position:relative;flex:0 0 78%;max-width:300px;scroll-snap-align:center;aspect-ratio:9/16;border-radius:28px;overflow:hidden;
+  background:linear-gradient(160deg,#2a1a22,#1d1418);
+  box-shadow:0 0 0 5px rgba(255,255,255,.55),0 0 0 6px rgba(255,255,255,.9),0 24px 50px -28px rgba(80,20,45,.6)}
+.reel video{width:100%;height:100%;object-fit:cover;display:block}
+.reel-tag{position:absolute;left:12px;bottom:12px;font-size:12.5px;font-weight:600;padding:7px 12px;border-radius:999px;color:#fff;
+  background:rgba(255,255,255,.18);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.dots{display:flex;justify-content:center;gap:6px}
+.dots i{width:6px;height:6px;border-radius:999px;background:rgba(29,20,24,.2);transition:width 300ms var(--ease-out),background-color 300ms ease}
+.dots i.on{width:18px;background:var(--rose)}
+@media (min-width:640px){.reels{justify-content:center}.dots{display:none}}
+.cap{margin-top:16px;text-align:center;color:var(--ink-2);font-size:15px}
+
+/* ---------------- 5. NOTE ---------------- */
+.steps{list-style:none;margin-top:16px;display:grid;gap:10px}
+.steps li{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:center;padding:12px 14px;border-radius:var(--r-md);
+  background:rgba(255,255,255,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+.n{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:17px;color:#fff;background:linear-gradient(180deg,#d0457b,var(--rose-2));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.steps strong{display:block;font-size:16px;font-weight:600;letter-spacing:-.015em}
+.steps div span{display:block;color:var(--ink-2);font-size:14.5px;line-height:1.4}
+.drive{margin-top:14px;color:var(--ink-2);font-size:14.5px}
+.sig{margin-top:14px;display:flex;align-items:flex-end;justify-content:flex-end;gap:8px}
+.sig small{font-size:13px;color:var(--ink-3);margin-bottom:8px}
+.signature{font:600 30px/1.1 var(--script);color:#2a1b23;position:relative;display:inline-block;padding:4px 6px 0 2px;letter-spacing:0;transform:rotate(-3deg);transform-origin:left bottom}
+.signature .ii{position:relative;display:inline-block}
+.signature .ii b{display:inline-block;width:0;height:0}
+.signature .heart{position:absolute;width:.2em;height:.184em;left:0;top:0;color:var(--rose)}
+.js .signature{clip-path:inset(0 100% 0 0)}
+.js .in .signature{clip-path:inset(0 0 0 0);transition:clip-path 1.6s cubic-bezier(0.77,0,0.175,1) 300ms}
+.js .signature .heart{opacity:0;transform:scale(.4)}
+.js .in .signature .heart{opacity:1;transform:scale(1);transition:opacity 300ms ease 1.75s,transform 500ms cubic-bezier(.34,1.56,.64,1) 1.75s}
+
+/* ---------------- 6. CALENDAR + FIND ME ---------------- */
+#book{scroll-margin-top:72px}
+.cal{margin-top:16px;border-radius:var(--r-lg);overflow:hidden;background:rgba(255,255,255,.75)}
+.calendly-inline-widget{min-width:280px;height:700px}
+.placeholder{padding:44px 22px;text-align:center;color:var(--ink-3);font-size:14.5px}
+
+.list{margin-top:16px;border-radius:var(--r-lg);background:rgba(255,255,255,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.9);overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;padding:13px 16px;font-size:15.5px}
+.row + .row{border-top:1px solid rgba(29,20,24,.07)}
+.row .ic{width:30px;height:30px;border-radius:9px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;
+  background:linear-gradient(180deg,#d0457b,var(--rose-2))}
+.row .ic svg{width:16px;height:16px}
+.row .k{flex:1;color:var(--ink-2)}
+.row .v{font-weight:600}
+.row .v .h{color:var(--rose)}
+
+.actions{display:grid;gap:10px;margin-top:14px}
+.btn{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:9px;height:52px;border-radius:999px;
+  font:600 16px var(--sans);letter-spacing:-.01em;cursor:pointer;color:var(--ink);background:rgba(255,255,255,.6);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 8px 20px -14px rgba(80,20,45,.45);
+  transition:transform 160ms var(--ease-out),background-color 200ms ease,color 200ms ease}
+.btn:active{transform:scale(.97)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-dark{background:var(--ink);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 10px 22px -12px rgba(29,20,24,.6)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.car{width:28px!important;height:18px!important}
+.drive-off .car{transform:translateX(260px);transition:transform 700ms cubic-bezier(.55,0,.75,.2)}
+.drive-off .dlbl{opacity:0;transition:opacity 150ms ease}
+.dlbl{transition:opacity 200ms ease 300ms}
+
+.end{padding:40px 0 0;text-align:center}
+.end .sign{font-weight:700;font-size:22px;letter-spacing:-.035em}
+.end .sign span{color:var(--rose)}
+.social{display:flex;justify-content:center;gap:10px;margin-top:16px}
+.social a{display:flex;align-items:center;gap:7px;font-size:14.5px;font-weight:600;padding:10px 16px;border-radius:999px;
+  background:rgba(255,255,255,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.95);
+  transition:transform 160ms var(--ease-out),color 200ms ease}
+.social a:active{transform:scale(.97)}
+.social svg{width:16px;height:16px}
+.fine{color:var(--ink-3);font-size:12.5px;margin-top:14px}
+
+/* floating dock */
+.dock{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:40;max-width:620px;margin:0 auto;
+  display:flex;align-items:center;gap:12px;padding:8px 8px 8px 18px;border-radius:999px;
+  transform:translateY(150%);transition:transform 380ms var(--ease-out)}
+.dock.show{transform:none}
+.dock p{flex:1;font-size:15px;font-weight:600;letter-spacing:-.015em}
+.dock a{display:flex;align-items:center;gap:7px;height:44px;padding:0 18px;border-radius:999px;color:#fff;font-weight:600;font-size:15px;
+  background:linear-gradient(180deg,#d0457b,var(--rose) 55%,var(--rose-2));box-shadow:inset 0 1px 0 rgba(255,255,255,.4);
+  transition:transform 160ms var(--ease-out)}
+.dock a:active{transform:scale(.97)}
+
+/* scroll reveal */
+.js .reveal{opacity:0;transform:translateY(24px) scale(.985);transition:opacity 800ms var(--ease-out),transform 900ms var(--ease-out)}
+.js .reveal.in{opacity:1;transform:none}
+
+@media (min-width:760px){
+  .page{padding-top:84px}
+  .cover{padding:30px 30px 18px}
+  .panel{max-width:440px}
+  .dock{display:none}
+}
+@media (hover:hover) and (pointer:fine){
+  .cta:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -2px 6px rgba(0,0,0,.12),0 18px 34px -12px rgba(194,52,107,.85)}
+  .btn:hover{background:#fff}
+  .btn-dark:hover{background:var(--rose)}
+  .social a:hover{color:var(--rose)}
+  .seg button:hover{color:var(--ink)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .field i,.track{animation:none}
+  .js .reveal,.js .title .w{transform:none;filter:none}
+  .cover-media img{transform:none;transition:none}
+  .js .signature{clip-path:none}
+  .js .signature .heart{opacity:1;transform:none}
+}
+
+/* ===== draft 2 additions ===== */
+.brand{display:flex;align-items:center;gap:8px;min-width:0}
+.brand .logo{height:22px;width:auto;display:block}
+.brand .bt{font-size:14.5px;font-weight:700;letter-spacing:-.025em}
+.brand .logo[hidden],.store img[hidden],.brand .bt[hidden]{display:none}
+.brand .bt{white-space:nowrap}
+html[lang="es"] .title{font-size:clamp(46px,13.2vw,84px)}
+.brand .bt span{font-weight:500;color:var(--ink-3)}
+.chip.live{display:inline-flex;align-items:center;gap:7px}
+.dot{width:7px;height:7px;border-radius:50%;background:#22b35e;flex:none;animation:pulse 2.2s ease-out infinite}
+.is-closed .dot{background:#b9a7ae;animation:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(34,179,94,.55)}70%,100%{box-shadow:0 0 0 7px rgba(34,179,94,0)}}
+.cover-media{top:-14%}
+.snd{position:absolute;right:12px;bottom:12px;width:38px;height:38px;border-radius:50%;border:0;cursor:pointer;color:#fff;
+  display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.2);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:inset 0 1px 0 rgba(255,255,255,.45);
+  transition:transform 160ms var(--ease-out),background-color 200ms ease}
+.snd:active{transform:scale(.92)}
+.snd svg{width:18px;height:18px}
+.snd[aria-pressed="true"]{background:rgba(194,52,107,.75)}
+.shop-l{margin-top:4px;font-size:13px;font-weight:600;color:var(--ink-3)}
+.shop{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.shop button{border:0;cursor:pointer;font:600 14.5px var(--sans);letter-spacing:-.01em;padding:10px 16px;border-radius:999px;color:var(--ink);
+  background:rgba(255,255,255,.6);box-shadow:inset 0 1px 0 #fff,0 6px 14px -10px rgba(80,20,45,.4);
+  transition:transform 160ms var(--ease-out),background-color 220ms ease,color 220ms ease}
+.shop button:active{transform:scale(.96)}
+.shop button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.store{position:relative;margin-top:14px;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:1300/684;
+  background:linear-gradient(160deg,#fbd5e2,#efd9f4 50%,#ffe3d2)}
+.store img{width:100%;height:100%;object-fit:cover;display:block}
+.store.has-photo .ph{display:none}
+.store-tag{position:absolute;right:12px;top:12px;font-size:12.5px;font-weight:600;color:var(--ink);padding:7px 12px;border-radius:999px;
+  background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:inset 0 1px 0 #fff}
+.dock .live-d{flex:1;display:flex;align-items:center;gap:9px;font-size:14.5px;font-weight:600;letter-spacing:-.015em}
+.sheet-wrap{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;padding:12px;
+  padding-bottom:max(12px,env(safe-area-inset-bottom));background:rgba(29,20,24,.28);opacity:0;pointer-events:none;transition:opacity 260ms ease}
+.sheet-wrap[hidden]{display:none}
+.sheet-wrap.open{opacity:1;pointer-events:auto}
+.sheet{width:100%;max-width:520px;border-radius:30px;padding:30px 22px 18px;text-align:center;background:rgba(255,255,255,.74);
+  transform:translateY(48px) scale(.98);transition:transform 460ms var(--ease-out)}
+.sheet-wrap.open .sheet{transform:none}
+.sheet .big{width:58px;height:58px;margin:0 auto 12px;border-radius:18px;display:flex;align-items:center;justify-content:center;color:#fff;
+  background:linear-gradient(180deg,#d0457b,var(--rose-2));box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 12px 24px -12px rgba(194,52,107,.8)}
+.sheet .big svg{width:28px;height:28px}
+.sheet h3{font-size:28px;font-weight:700;letter-spacing:-.045em}
+.sheet p{color:var(--ink-2);margin:6px auto 18px;max-width:330px}
+.sheet .actions{margin-top:0}
+.burst{position:fixed;z-index:61;left:50%;top:62%;width:0;height:0;pointer-events:none}
+.burst svg{position:absolute;width:16px;height:15px;margin:-8px;color:var(--rose)}
+@media (prefers-reduced-motion:reduce){.dot{animation:none}.cover-media{top:0}}
+</style>
+</head>
+<body>
+<div class="field" aria-hidden="true"><i></i><i></i><i></i></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="heart" viewBox="0 0 24 22"><path fill="currentColor" d="M12 21.5C5.5 16.6 1 12.7 1 7.6 1 4 3.7 1.3 7.1 1.3c2 0 3.8 1 4.9 2.6 1.1-1.6 2.9-2.6 4.9-2.6C20.3 1.3 23 4 23 7.6c0 5.1-4.5 9-11 13.9z"/></symbol>
+</svg>
+
+<nav class="nav glass" aria-label="Page">
+  <span class="brand"><img class="logo" id="logo" alt="Easy Honda" hidden><span class="bt" id="brandTxt">Easy Honda <span>· Houston</span></span></span>
+  <div class="seg" role="group" aria-label="Language" data-active="en">
+    <span class="knob" aria-hidden="true"></span>
+    <button type="button" data-lang="en" aria-pressed="true">EN</button>
+    <button type="button" data-lang="es" aria-pressed="false">ES</button>
+  </div>
+</nav>
+
+<div class="page">
+
+  <!-- ============ 1. COVER ============ -->
+  <header class="cover" id="cover">
+    <div class="cover-media" aria-hidden="true">
+      <div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="3"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8.5 5 10 3h4l1.5 2"/></svg><span data-i18n="phCover">Cover photo</span></div>
+      <img id="coverImg" alt="" src="">
+    </div>
+    <div class="cover-shade" aria-hidden="true"></div>
+
+    <p class="eyebrow">@askfordelia</p>
+    <h1 class="title" id="title"><span class="w" data-i18n="askFor">Ask for</span><br><span class="w">Delia.</span></h1>
+    <div class="chips">
+      <span class="chip">Se habla español</span>
+      <span class="chip live" id="live"><i class="dot" aria-hidden="true"></i><span class="live-t"></span></span>
+    </div>
+
+    <div class="panel glass">
+      <p class="eyebrow" data-i18n="kicker">The easy way to buy your next car</p>
+      <p class="headline" data-i18n="headline">Car buying, made easy.</p>
+      <p class="sub" data-i18n="sub">Pick a time that fits your day. When you get here, someone's already expecting you.</p>
+      <button type="button" class="cta" id="cta">
+        <svg class="bow" viewBox="0 0 26 18" aria-hidden="true">
+          <g class="tails"><path d="M11.5 10.5 9 16.5M14.5 10.5 17 16.5"/></g>
+          <g class="loopL"><path d="M13 9C10 4.5 4.5 2.5 3 5.5 1.8 8 5 11 13 9Z"/></g>
+          <g class="loopR"><path d="M13 9C16 4.5 21.5 2.5 23 5.5 24.2 8 21 11 13 9Z"/></g>
+        </svg>
+        <span class="lbl" data-i18n="cta">Book my visit</span>
+      </button>
+      <p class="hint" data-i18n="hint">Takes less than a minute.</p>
+    </div>
+  </header>
+
+  <!-- ============ 2. TICKER ============ -->
+  <div class="ticker glass" aria-hidden="true"><div class="track" id="track"></div></div>
+
+  <!-- ============ 3. VIDEO ============ -->
+  <section class="sec glass reveal">
+    <p class="kick" data-i18n="vKick">On the lot</p>
+    <h2 class="h2"><span data-i18n="vTitle1">A day with Delia.</span> <span class="soft" data-i18n="vTitle2">Swipe through.</span></h2>
+    <div class="reels" id="reels"></div>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <p class="cap" data-i18n="vCap">More on TikTok and Instagram.</p>
+  </section>
+
+  <!-- ============ 5. NOTE ============ -->
+  <section class="sec glass reveal">
+    <p class="kick" data-i18n="nKick">How it works</p>
+    <h2 class="h2"><span data-i18n="nTitle1">Three steps.</span> <span class="soft" data-i18n="nTitle2">No all-day visit.</span></h2>
+    <p class="lede" data-i18n="nIntro">Car buying shouldn't eat up your whole day. Here's what to expect:</p>
+    <ol class="steps">
+      <li><span class="n">1</span><div><strong data-i18n="s1">Pick a time</strong><span data-i18n="s1d">Whatever day fits your schedule.</span></div></li>
+      <li><span class="n">2</span><div><strong data-i18n="s2">Share the basics</strong><span data-i18n="s2d">New, pre-owned or a trade? A couple of quick answers and I can prep before you arrive.</span></div></li>
+      <li><span class="n">3</span><div><strong data-i18n="s3">Walk in and ask for Delia</strong><span data-i18n="s3d">I'll reach out to confirm before your visit.</span></div></li>
+    </ol>
+    <p class="drive" data-i18n="drive">Coming from Austin, San Antonio or farther? Mention it on the form and I'll plan around your drive.</p>
+    <div class="sig"><small>xo,</small>
+      <span class="signature" aria-label="Delia">Del<span class="ii">ı<b></b><svg class="heart" aria-hidden="true"><use href="#heart"/></svg></span>a</span>
+    </div>
+  </section>
+
+  <!-- ============ 6. CALENDAR ============ -->
+  <section class="sec glass reveal" id="book">
+    <p class="kick" data-i18n="bKick">Book your visit</p>
+    <h2 class="h2"><span data-i18n="bTitle1">Pick your time.</span> <span class="soft" data-i18n="bTitle2">The rest is on me.</span></h2>
+    <p class="shop-l" id="shopL" data-i18n="shopL">Shopping for</p>
+    <div class="shop" id="shop" role="group" aria-labelledby="shopL"></div>
+    <div class="cal" id="calendlyMount"></div>
+  </section>
+
+  <!-- ============ 6. FIND ME ============ -->
+  <section class="sec glass reveal">
+    <p class="kick" data-i18n="fKick">Find me</p>
+    <h2 class="h2"><span data-i18n="fTitle1">Come see me.</span> <span class="soft">10250 Katy Fwy, Houston.</span></h2>
+    <div class="store" id="store">
+      <div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg><span data-i18n="phStore">Store photo</span></div>
+      <img id="storeImg" alt="" hidden>
+      <span class="store-tag" data-i18n="storeTag">Where you'll meet me</span>
+    </div>
+    <div class="list">
+      <div class="row"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="k" data-i18n="rMonSat">Mon to Sat</span><span class="v">9am to 9pm</span></div>
+      <div class="row"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><span class="k" data-i18n="rSun">Sunday</span><span class="v" data-i18n="rClosed">Closed</span></div>
+      <div class="row"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M9 4v2M6 6c1 4 4 7 8 8M12 6c-1 4-4 7-7 8"/><path d="M13 20l4-9 4 9M14.5 17h5"/></svg></span><span class="k" data-i18n="rLang">Language</span><span class="v">English · Español</span></div>
+      <div class="row"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#heart" x="2" y="2" width="20" height="20"/></svg></span><span class="k" data-i18n="rAsk">Ask for</span><span class="v">Delia</span></div>
+    </div>
+    <div class="actions">
+      <a class="btn btn-dark" id="dirBtn" target="_blank" rel="noopener"
+         href="https://www.google.com/maps/search/?api=1&query=Easy+Honda+10250+Katy+Fwy+Houston+TX+77043">
+        <svg class="car" viewBox="0 0 28 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 12.5V10l2.5-5h11l4 5H25c1 0 1.5.6 1.5 1.5v1"/><circle cx="8" cy="13.5" r="2.3"/><circle cx="20.5" cy="13.5" r="2.3"/><path d="M10.3 13.5h7.9M5.7 13.5H3M22.8 13.5h3.7"/>
+        </svg>
+        <span class="dlbl" data-i18n="dir">Get directions</span>
+      </a>
+      <div class="two">
+        <a class="btn" id="callBtn" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span data-i18n="call">Call</span></a>
+        <a class="btn" id="textBtn" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span data-i18n="text">Text</span></a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="end reveal">
+    <p class="sign" data-i18n-html="signoff">We make it <span>easy</span> here at Easy Honda.</p>
+    <div class="social">
+      <a href="https://www.tiktok.com/@askfordelia" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6z"/></svg>TikTok</a>
+      <a href="https://www.instagram.com/askfordelia" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Instagram</a>
+    </div>
+    <p class="fine">Easy Honda · Houston, TX</p>
+  </footer>
+</div>
+
+<div class="dock glass" id="dock" aria-hidden="true">
+  <p class="live-d" id="liveDock"><i class="dot" aria-hidden="true"></i><span class="live-t"></span></p>
+  <a href="#book" tabindex="-1" data-i18n="dockBtn">Book</a>
+</div>
+
+<div class="sheet-wrap" id="sheetWrap" role="dialog" aria-modal="true" aria-labelledby="sheetT" hidden>
+  <div class="sheet glass">
+    <div class="big" aria-hidden="true"><svg viewBox="0 0 24 22"><use href="#heart"/></svg></div>
+    <h3 id="sheetT" data-i18n="shT">You're booked!</h3>
+    <p data-i18n="shP">See you soon. Your confirmation is on its way to your email.</p>
+    <div class="actions">
+      <a class="btn btn-dark" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Easy+Honda+10250+Katy+Fwy+Houston+TX+77043" data-i18n="shDir">Get directions</a>
+      <button type="button" class="btn" id="sheetClose" data-i18n="shDone">Done</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ================= CONFIG: edit these ================= */
+const CONFIG = {
+  calendlyUrl: "https://calendly.com/dherrera1706/ask-for-delia",
+  phone: "2815034953",                      // from her @askfordelia bio; confirm before going live
+  logo: "logo.png",                         // official Easy Honda logo from marketing (shows text until added)
+  storePhoto: "store.jpg",                  // a photo of the store or showroom
+  hours: { open: 9, close: 21, days: [1,2,3,4,5,6] },   // Mon=1 ... Sat=6, 24-hour clock, Houston time
+  closedDates: ["2026-12-25", "2027-01-01"],            // CONFIRM holiday closures with the store
+  cover: "cover.jpg",                       // her cover photo (vertical works best)
+  videos: [                                 // her videos, in order (add or remove lines)
+    { src: "video3.mp4", poster: "poster3.jpg" },   // Welcome to my page
+    { src: "video1.mp4", poster: "poster1.jpg" },   // This is your sign
+    { src: "video2.mp4", poster: "poster2.jpg" }    // To be your sales representative
+    // { src: "video4.mp4", poster: "poster4.jpg" }, // Blue bow: on hold, its text says "lower your payment"
+  ]
+};
+/* ====================================================== */
+
+const T = {
+  en:{
+    phCover:"Cover photo", askFor:"Ask for",
+    kicker:"The easy way to buy your next car", headline:"Car buying, made easy.",
+    sub:"Pick a time that fits your day. When you get here, someone's already expecting you.",
+    cta:"Book my visit", ctaGo:"Let's go", hint:"Takes less than a minute.",
+    ticker:["We make it easy here at Easy Honda","Ask for Delia","Se habla español","New, pre-owned and trade-ins","Monday to Saturday, 9 to 9"],
+    vKick:"On the lot", vTitle1:"A day with Delia.", vTitle2:"Swipe through.", vCap:"More on TikTok and Instagram.",
+    soundOn:"Turn sound on", soundOff:"Turn sound off",
+    nKick:"How it works", nTitle1:"Three steps.", nTitle2:"No all-day visit.", nIntro:"Car buying shouldn't eat up your whole day. Here's what to expect:",
+    s1:"Pick a time", s1d:"Whatever day fits your schedule.",
+    s2:"Share the basics", s2d:"New, pre-owned or a trade? A couple of quick answers and I can prep before you arrive.",
+    s3:"Walk in and ask for Delia", s3d:"I'll reach out to confirm before your visit.",
+    drive:"Coming from Austin, San Antonio or farther? Mention it on the form and I'll plan around your drive.",
+    bKick:"Book your visit", bTitle1:"Pick your time.", bTitle2:"The rest is on me.",
+    shopL:"Shopping for", shop:["New","Pre-owned","Trade-in","Not sure yet"],
+    fKick:"Find me", fTitle1:"Come see me.", phStore:"Store photo", storeTag:"Where you'll meet me",
+    rMonSat:"Mon to Sat", rSun:"Sunday", rClosed:"Closed", rLang:"Language", rAsk:"Ask for",
+    dir:"Get directions", call:"Call", text:"Text", signoff:"We make it <span>easy</span> here at Easy Honda.",
+    dockBtn:"Book",
+    live:{ open:"Open now until 9pm", today:"Opens today at 9am", tomorrow:"Opens tomorrow at 9am", later:d=>"Opens "+d+" at 9am" },
+    days:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+    shT:"You're booked!", shP:"See you soon. Your confirmation is on its way to your email.", shDir:"Get directions", shDone:"Done",
+    placeholder:"The booking calendar shows here once the Calendly link is added.",
+    sms:"Hi Delia, I saw your page and want to set up a time to come in."
+  },
+  es:{
+    phCover:"Foto de portada", askFor:"Pregunte por",
+    kicker:"La forma fácil de comprar su próximo carro", headline:"Comprar carro, fácil.",
+    sub:"Escoja la hora que le acomode. Cuando llegue, ya lo estamos esperando.",
+    cta:"Reservar mi visita", ctaGo:"¡Vámonos!", hint:"Toma menos de un minuto.",
+    ticker:["Aquí en Easy Honda se lo hacemos fácil","Pregunte por Delia","Se habla español","Nuevos, seminuevos y trade-ins","Lunes a sábado, 9 a 9"],
+    vKick:"En el lote", vTitle1:"Un día con Delia.", vTitle2:"Deslice para ver.", vCap:"Más en TikTok e Instagram.",
+    soundOn:"Activar sonido", soundOff:"Quitar sonido",
+    nKick:"Cómo funciona", nTitle1:"Tres pasos.", nTitle2:"Sin pasar todo el día.", nIntro:"Comprar carro no debería llevarle todo el día. Esto es lo que sigue:",
+    s1:"Escoja una hora", s1d:"El día que mejor le quede.",
+    s2:"Lo básico", s2d:"¿Nuevo, seminuevo o trae un trade-in? Un par de respuestas rápidas y lo preparo antes de que llegue.",
+    s3:"Llegue y pregunte por Delia", s3d:"Me comunico para confirmar antes de su visita.",
+    drive:"¿Viene desde Austin, San Antonio o más lejos? Menciónelo en el formulario y planeo todo según su viaje.",
+    bKick:"Reserve su visita", bTitle1:"Escoja su hora.", bTitle2:"Del resto me encargo yo.",
+    shopL:"Busca", shop:["Nuevo","Seminuevo","Trade-in","Aún no sé"],
+    fKick:"Dónde encontrarme", fTitle1:"Venga a verme.", phStore:"Foto de la tienda", storeTag:"Aquí nos vemos",
+    rMonSat:"Lun a Sáb", rSun:"Domingo", rClosed:"Cerrado", rLang:"Idioma", rAsk:"Pregunte por",
+    dir:"Cómo llegar", call:"Llamar", text:"Texto", signoff:"Aquí en Easy Honda se lo hacemos <span>fácil</span>.",
+    dockBtn:"Reservar",
+    live:{ open:"Abierto hasta las 9pm", today:"Abre hoy a las 9am", tomorrow:"Abre mañana a las 9am", later:d=>"Abre el "+d+" a las 9am" },
+    days:["domingo","lunes","martes","miércoles","jueves","viernes","sábado"],
+    shT:"¡Listo, ya tiene cita!", shP:"Nos vemos pronto. Le llegará la confirmación a su correo.", shDir:"Cómo llegar", shDone:"Listo",
+    placeholder:"Aquí aparecerá el calendario cuando se agregue el enlace de Calendly.",
+    sms:"Hola Delia, vi su página y quiero apartar una hora para ir."
+  }
+};
+/* what Delia sees in the booking form, always in English */
+const SHOP_VALUES = ["New","Pre-owned","Trade-in","Not sure yet"];
+
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let lang = "en";
+try{
+  const s = localStorage.getItem("delia-lang");
+  if (s === "en" || s === "es") lang = s;
+  else if ((navigator.language||"").toLowerCase().startsWith("es")) lang = "es";
+}catch(e){}
+
+function buildTicker(){
+  const items = T[lang].ticker, html = items.concat(items).map(t=>`<span>${t}</span>`).join("");
+  document.getElementById("track").innerHTML = html + html;
+}
+function applyLang(l){
+  lang = l; document.documentElement.lang = l;
+  document.querySelectorAll("[data-i18n]").forEach(el=>{ const v = T[l][el.dataset.i18n]; if (typeof v === "string") el.textContent = v; });
+  document.querySelectorAll("[data-i18n-html]").forEach(el=>{ const v = T[l][el.dataset.i18nHtml]; if (v) el.innerHTML = v; });
+  document.querySelector(".seg").dataset.active = l;
+  document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.lang === l ? "true" : "false"));
+  const ph = document.querySelector(".placeholder"); if (ph) ph.textContent = T[l].placeholder;
+  buildTicker(); setContact(); buildShop(); updateLive(); updateSound();
+  try{ localStorage.setItem("delia-lang", l); }catch(e){}
+}
+function setContact(){
+  const d = (CONFIG.phone||"").replace(/\D/g,""), ok = d.length >= 10, n = "+1" + d.slice(-10);
+  document.getElementById("callBtn").href = ok ? "tel:" + n : "#";
+  document.getElementById("textBtn").href = ok ? "sms:" + n + "?&body=" + encodeURIComponent(T[lang].sms) : "#";
+}
+
+/* cover photo + title entrance */
+const cover = document.getElementById("cover"), coverImg = document.getElementById("coverImg");
+coverImg.onload = ()=>cover.classList.add("has-photo");
+coverImg.onerror = ()=>coverImg.remove();
+coverImg.src = CONFIG.cover;
+requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  document.querySelectorAll(".title .w").forEach((w,i)=>w.style.transitionDelay = (150 + i*140) + "ms");
+  cover.classList.add("loaded");
+}));
+
+const ICON_MUTED = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg>';
+const ICON_SOUND = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+function updateSound(){
+  document.querySelectorAll(".snd").forEach(b=>{
+    const on = b.getAttribute("aria-pressed") === "true";
+    b.innerHTML = on ? ICON_SOUND : ICON_MUTED;
+    b.setAttribute("aria-label", on ? T[lang].soundOff : T[lang].soundOn);
+  });
+}
+
+/* videos: swipeable reels, each plays only while on screen */
+(function(){
+  const box = document.getElementById("reels"), dots = document.getElementById("dots");
+  const list = (CONFIG.videos||[]).filter(v=>v && v.src);
+  if (!list.length){ box.closest("section").style.display = "none"; return; }
+  list.forEach((v,i)=>{
+    const r = document.createElement("div"); r.className = "reel";
+    const el = document.createElement("video");
+    el.muted = true; el.loop = true; el.playsInline = true; el.setAttribute("playsinline",""); el.preload = "metadata";
+    if (v.poster) el.poster = v.poster; el.src = v.src;
+    el.addEventListener("error", ()=>r.remove());
+    const tag = document.createElement("span"); tag.className = "reel-tag"; tag.textContent = "@askfordelia";
+    const snd = document.createElement("button"); snd.type = "button"; snd.className = "snd"; snd.setAttribute("aria-pressed","false");
+    snd.addEventListener("click", ()=>{
+      const on = el.muted;
+      box.querySelectorAll("video").forEach(v=>{ v.muted = true; });
+      box.querySelectorAll(".snd").forEach(b=>b.setAttribute("aria-pressed","false"));
+      if (on){ el.muted = false; el.play().catch(()=>{}); snd.setAttribute("aria-pressed","true"); }
+      updateSound();
+    });
+    r.append(el, tag, snd); box.appendChild(r);
+    const d = document.createElement("i"); if (!i) d.className = "on"; dots.appendChild(d);
+  });
+  if (!("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver(es=>es.forEach(e=>{
+    const v = e.target.querySelector("video"); if (!v) return;
+    if (e.isIntersecting && e.intersectionRatio > .6){
+      if (!reduceMotion) v.play().catch(()=>{});
+      const idx = [...box.children].indexOf(e.target);
+      [...dots.children].forEach((d,j)=>d.classList.toggle("on", j === idx));
+    } else { v.pause(); if (!v.muted){ v.muted = true; const sb = e.target.querySelector(".snd"); if (sb){ sb.setAttribute("aria-pressed","false"); updateSound(); } } }
+  }), { root: null, threshold:[0,.6,1] });
+  [...box.children].forEach(r=>io.observe(r));
+})();
+
+/* Calendly: rebuilt when a "Shopping for" choice is tapped; carries where the visitor came from */
+const qs = new URLSearchParams(location.search);
+const SOURCE = (qs.get("from") || qs.get("utm_source") || "direct").toLowerCase().replace(/[^a-z0-9_-]/g,"").slice(0,30) || "direct";
+let shopPick = -1, calScript = false;
+function calUrl(){
+  const u = CONFIG.calendlyUrl || ""; if (!/^https:\/\/calendly\.com\//.test(u)) return "";
+  const p = new URLSearchParams({ hide_gdpr_banner:"1", utm_source:SOURCE, utm_medium:"social", utm_campaign:"askfordelia" });
+  if (shopPick >= 0) p.set("a1", SHOP_VALUES[shopPick]);     /* a1 = answer to the FIRST question on her Calendly form */
+  return u + (u.includes("?") ? "&" : "?") + p.toString();
+}
+function mountCal(){
+  const mount = document.getElementById("calendlyMount"), url = calUrl();
+  mount.textContent = "";
+  if (!url){ const d = document.createElement("div"); d.className = "placeholder"; d.textContent = T[lang].placeholder; mount.appendChild(d); return; }
+  if (window.Calendly && window.Calendly.initInlineWidget){ window.Calendly.initInlineWidget({ url, parentElement: mount }); return; }
+  const w = document.createElement("div"); w.className = "calendly-inline-widget"; w.setAttribute("data-url", url); mount.appendChild(w);
+  if (!calScript){ calScript = true; const sc = document.createElement("script"); sc.src = "https://assets.calendly.com/assets/external/widget.js"; sc.async = true; document.body.appendChild(sc); }
+}
+function buildShop(){
+  document.getElementById("shop").innerHTML = T[lang].shop.map((t,i)=>`<button type="button" aria-pressed="${i===shopPick}" data-i="${i}">${t}</button>`).join("");
+}
+document.getElementById("shop").addEventListener("click", e=>{
+  const b = e.target.closest("button"); if (!b) return;
+  const i = +b.dataset.i; shopPick = (shopPick === i) ? -1 : i;
+  [...e.currentTarget.children].forEach((x,j)=>x.setAttribute("aria-pressed", j === shopPick ? "true" : "false"));
+  mountCal();
+});
+mountCal();
+
+/* "You're booked!" sheet: Calendly tells the page when a booking actually goes through */
+const sheetWrap = document.getElementById("sheetWrap");
+function heartBurst(){
+  if (reduceMotion) return;
+  const bx = document.createElement("div"); bx.className = "burst"; document.body.appendChild(bx);
+  for (let i = 0; i < 14; i++){
+    const h = document.createElementNS("http://www.w3.org/2000/svg","svg"); h.setAttribute("viewBox","0 0 24 22");
+    h.innerHTML = '<use href="#heart"/>'; bx.appendChild(h);
+    const ang = (Math.PI * 2 * i / 14) + Math.random() * .4, d = 90 + Math.random() * 90, sc = .6 + Math.random() * .8;
+    h.animate([{ transform:"translate(0,0) scale(.2)", opacity:1 },
+               { transform:`translate(${Math.cos(ang)*d}px,${Math.sin(ang)*d - 60}px) scale(${sc}) rotate(${(Math.random()-.5)*60}deg)`, opacity:0 }],
+              { duration: 1100 + Math.random()*400, easing:"cubic-bezier(0.23,1,0.32,1)", fill:"forwards" });
+  }
+  setTimeout(()=>bx.remove(), 1700);
+}
+function openSheet(){ sheetWrap.hidden = false; requestAnimationFrame(()=>requestAnimationFrame(()=>{ sheetWrap.classList.add("open"); heartBurst(); document.getElementById("sheetClose").focus(); })); }
+function closeSheet(){ sheetWrap.classList.remove("open"); setTimeout(()=>{ sheetWrap.hidden = true; }, 300); }
+document.getElementById("sheetClose").addEventListener("click", closeSheet);
+sheetWrap.addEventListener("click", e=>{ if (e.target === sheetWrap) closeSheet(); });
+addEventListener("keydown", e=>{ if (e.key === "Escape" && !sheetWrap.hidden) closeSheet(); });
+addEventListener("message", e=>{
+  let host = ""; try { host = new URL(e.origin).hostname; } catch(err) { return; }
+  if (!/(^|\.)calendly\.com$/.test(host)) return;
+  if (e.data && e.data.event === "calendly.event_scheduled") openSheet();
+});
+
+/* "Open now" status in Houston time */
+function houstonNow(){
+  const f = new Intl.DateTimeFormat("en-US",{ timeZone:"America/Chicago", year:"numeric", month:"2-digit", day:"2-digit", hour:"2-digit", minute:"2-digit", hour12:false, weekday:"short" });
+  const o = {}; f.formatToParts(new Date()).forEach(p=>o[p.type] = p.value);
+  const wd = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(o.weekday);
+  return { wd, mins: (+o.hour % 24) * 60 + (+o.minute), ymd: `${o.year}-${o.month}-${o.day}` };
+}
+function addDays(ymd, n){ const d = new Date(ymd + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0,10); }
+function isOpenDay(wd, ymd){ return CONFIG.hours.days.includes(wd) && !(CONFIG.closedDates||[]).includes(ymd); }
+function liveText(){
+  const n = houstonNow(), H = CONFIG.hours, L = T[lang].live;
+  if (isOpenDay(n.wd, n.ymd)){
+    if (n.mins >= H.open*60 && n.mins < H.close*60) return { open:true, t:L.open };
+    if (n.mins < H.open*60) return { open:false, t:L.today };
+  }
+  for (let i = 1; i <= 8; i++){
+    const wd = (n.wd + i) % 7, ymd = addDays(n.ymd, i);
+    if (isOpenDay(wd, ymd)) return { open:false, t: i === 1 ? L.tomorrow : L.later(T[lang].days[wd]) };
+  }
+  return { open:false, t:"" };
+}
+function updateLive(){
+  const res = liveText();
+  document.querySelectorAll(".live-t").forEach(el=>el.textContent = res.t);
+  ["live","liveDock"].forEach(id=>document.getElementById(id).classList.toggle("is-closed", !res.open));
+}
+setInterval(updateLive, 60000);
+
+/* logo + store photo: show only once the real files are added */
+(function(){
+  const lg = document.getElementById("logo");
+  lg.onload = ()=>{ lg.hidden = false; document.getElementById("brandTxt").hidden = true; };
+  lg.src = CONFIG.logo;
+  const st = document.getElementById("storeImg");
+  st.onload = ()=>{ st.hidden = false; document.getElementById("store").classList.add("has-photo"); };
+  st.src = CONFIG.storePhoto;
+})();
+
+/* cover depth: the photo scrolls a little slower than the page */
+(function(){
+  if (reduceMotion) return;
+  const media = document.querySelector(".cover-media"); let tick = false;
+  addEventListener("scroll", ()=>{
+    if (tick) return; tick = true;
+    requestAnimationFrame(()=>{ const y = Math.min(scrollY, 900); media.style.transform = `translate3d(0,${(y*.12).toFixed(1)}px,0)`; tick = false; });
+  }, { passive:true });
+})();
+
+/* main button: the bow unties, label changes, page glides to the calendar */
+const cta = document.getElementById("cta");
+cta.addEventListener("click", ()=>{
+  const go = ()=>document.getElementById("book").scrollIntoView({behavior: reduceMotion ? "auto" : "smooth"});
+  if (reduceMotion || cta.classList.contains("untie")){ go(); return; }
+  const lbl = cta.querySelector(".lbl");
+  cta.classList.add("untie","swap");
+  setTimeout(()=>{ lbl.textContent = T[lang].ctaGo; cta.classList.remove("swap"); }, 180);
+  setTimeout(go, 520);
+  setTimeout(()=>{ cta.classList.add("swap"); setTimeout(()=>{ lbl.textContent = T[lang].cta; cta.classList.remove("swap","untie"); }, 180); }, 3500);
+});
+
+/* signature: sit the heart right over the i, whatever the font */
+function placeHeart(){
+  const s = document.querySelector(".signature"); if (!s) return;
+  const cs = getComputedStyle(s), fs = parseFloat(cs.fontSize);
+  const c = document.createElement("canvas").getContext("2d");
+  c.font = cs.fontWeight + " " + cs.fontSize + " " + cs.fontFamily;
+  const m = c.measureText("ı"), ii = s.querySelector(".ii"), h = ii.querySelector(".heart");
+  const base = ii.querySelector("b").offsetTop, hw = fs * .2;
+  h.style.left = ((m.actualBoundingBoxRight - m.actualBoundingBoxLeft) / 2 + m.actualBoundingBoxAscent * .18 - hw / 2) + "px";
+  h.style.top = (base - m.actualBoundingBoxAscent - hw * .92 - fs * .06) + "px";
+}
+(document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(placeHeart);
+
+/* directions: car drives off */
+const dirBtn = document.getElementById("dirBtn");
+dirBtn.addEventListener("click", ()=>{ if (reduceMotion) return; dirBtn.classList.add("drive-off"); setTimeout(()=>dirBtn.classList.remove("drive-off"), 1300); });
+
+/* scroll reveal */
+const reveals = document.querySelectorAll(".reveal");
+if ("IntersectionObserver" in window){
+  const io = new IntersectionObserver(es=>es.forEach(e=>{ if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin:"0px 0px -10% 0px", threshold:.06 });
+  reveals.forEach(r=>io.observe(r));
+} else reveals.forEach(r=>r.classList.add("in"));
+
+/* floating dock on phones */
+const dock = document.getElementById("dock"); let pastCta = false, onBook = false;
+const upd = ()=>{ const s = pastCta && !onBook; dock.classList.toggle("show", s); dock.setAttribute("aria-hidden", s ? "false" : "true"); };
+if ("IntersectionObserver" in window){
+  new IntersectionObserver(([e])=>{ pastCta = !e.isIntersecting && e.boundingClientRect.top < 0; upd(); }).observe(cta);
+  new IntersectionObserver(([e])=>{ onBook = e.isIntersecting; upd(); }, {threshold:.05}).observe(document.getElementById("book"));
+}
+
+document.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click", ()=>applyLang(b.dataset.lang)));
+applyLang(lang);
+</script>
+</body>
+</html>

@@ -189,8 +189,8 @@ a{color:inherit;text-decoration:none}
 
 /* ---------------- 6. CALENDAR + FIND ME ---------------- */
 #book{scroll-margin-top:72px}
-.cal{margin-top:16px;border-radius:var(--r-lg);overflow:hidden;background:rgba(255,255,255,.75)}
-.calendly-inline-widget{min-width:280px;height:700px}
+.cal{margin:16px -14px 0;border-radius:var(--r-lg);overflow:hidden;background:rgba(255,255,255,.75)}
+.calendly-inline-widget{min-width:320px;height:760px}
 .placeholder{padding:44px 22px;text-align:center;color:var(--ink-3);font-size:14.5px}
 
 .list{margin-top:16px;border-radius:var(--r-lg);background:rgba(255,255,255,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.9);overflow:hidden}
@@ -630,8 +630,8 @@ function mountCal(){
   const mount = document.getElementById("calendlyMount"), url = calUrl();
   mount.textContent = "";
   if (!url){ const d = document.createElement("div"); d.className = "placeholder"; d.textContent = T[lang].placeholder; mount.appendChild(d); return; }
-  if (window.Calendly && window.Calendly.initInlineWidget){ window.Calendly.initInlineWidget({ url, parentElement: mount }); return; }
-  const w = document.createElement("div"); w.className = "calendly-inline-widget"; w.setAttribute("data-url", url); mount.appendChild(w);
+  if (window.Calendly && window.Calendly.initInlineWidget){ window.Calendly.initInlineWidget({ url, parentElement: mount, resize: true }); return; }
+  const w = document.createElement("div"); w.className = "calendly-inline-widget"; w.setAttribute("data-url", url); w.setAttribute("data-resize", "true"); mount.appendChild(w);
   if (!calScript){ calScript = true; const sc = document.createElement("script"); sc.src = "https://assets.calendly.com/assets/external/widget.js"; sc.async = true; document.body.appendChild(sc); }
 }
 function buildShop(){
